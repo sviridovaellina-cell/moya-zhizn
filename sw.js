@@ -1,5 +1,5 @@
 // Кэширует только файлы приложения. Записи дневника сюда не попадают и этим файлом не затрагиваются.
-const CACHE = 'moya-zhizn-1.3.0-4c747c3501';
+const CACHE = 'moya-zhizn-1.4.0-db59bfca87';
 const FILES = ["app.css","app.js","cormorant-cyrillic.woff2","cormorant-latin.woff2","golos-cyrillic.woff2","golos-latin.woff2","icon-180.png","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('moya-zhizn-') && n !== CACHE).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
